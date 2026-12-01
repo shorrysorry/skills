@@ -84,6 +84,7 @@ _templates/ 새 skill 추가용 템플릿
 | [composition-patterns](dev/frontend/composition-patterns/) | dev/frontend | boolean prop 남발을 줄이는 확장 가능한 React 컴포넌트 합성 패턴 | react, components | vercel-labs/agent-skills |
 | [frontend-ui-engineering](dev/frontend/frontend-ui-engineering/) | dev/frontend | 접근성·반응형을 갖춘 프로덕션 수준 UI·컴포넌트 구현 | ui, components | addyosmani/agent-skills |
 | [nextjs-app-router-patterns](dev/frontend/nextjs-app-router-patterns/) | dev/frontend | Next.js 14+ App Router의 Server Components·스트리밍·데이터 페칭 패턴 | nextjs, app-router | wshobson/agents |
+| [modern-web-guidance](dev/frontend/modern-web-guidance/) | dev/frontend | HTML·CSS·클라이언트 JS 작업 전에 최신 웹 플랫폼 기준 가이드를 검색해 따르게 함 (CLI 사용) | web-platform, css, a11y | GoogleChrome/modern-web-guidance |
 | [react-best-practices](dev/frontend/react-best-practices/) | dev/frontend | Vercel의 React·Next.js 성능 규칙으로 코드 작성·리뷰·리팩토링 | react, nextjs, performance | vercel-labs/agent-skills |
 | [react-modernization](dev/frontend/react-modernization/) | dev/frontend | React 버전 업그레이드, 클래스 컴포넌트→hooks, concurrent 기능 도입 | react, migration | wshobson/agents |
 | [react-state-management](dev/frontend/react-state-management/) | dev/frontend | Redux Toolkit·Zustand·Jotai·React Query 중 상태 관리 방식 선택과 구성 | react, state | wshobson/agents |
@@ -123,6 +124,7 @@ _templates/ 새 skill 추가용 템플릿
 | [nextjs-bundle-optimizer](dev/performance/nextjs-bundle-optimizer/) | dev/performance | 측정→원인 분석→레시피 1개 적용 반복으로 Next.js 번들·빌드 시간 축소 | nextjs, bundle | pproenca/dot-skills |
 | [performance-optimization](dev/performance/performance-optimization/) | dev/performance | 프론트·백엔드·쿼리 전반의 성능 문제를 측정 기반으로 최적화 | performance | addyosmani/agent-skills |
 | [react-optimise](dev/performance/react-optimise/) | dev/performance | React Compiler·렌더링·번들·데이터 페칭 등 앱 단위 React 성능 최적화 | react, performance | pproenca/dot-skills |
+| [debug-optimize-lcp](dev/performance/debug-optimize-lcp/) | dev/performance | Chrome DevTools 성능 기록으로 LCP를 단계별로 나눠 원인 찾기·개선 (MCP·CLI 필요) | lcp, cwv, devtools | ChromeDevTools/chrome-devtools-mcp |
 | [accessibility](dev/web-quality/accessibility/) | dev/web-quality | WCAG 2.2 기준 웹 접근성 감사와 개선 | a11y, wcag | addyosmani/web-quality-skills |
 | [best-practices](dev/web-quality/best-practices/) | dev/web-quality | 보안·호환성·코드 품질 관점의 최신 웹 개발 모범 사례 적용 | security, compatibility | addyosmani/web-quality-skills |
 | [core-web-vitals](dev/web-quality/core-web-vitals/) | dev/web-quality | 필드·랩 데이터를 근거로 LCP·INP·CLS 개선 | cwv, lcp, inp, cls | addyosmani/web-quality-skills |
@@ -131,6 +133,7 @@ _templates/ 새 skill 추가용 템플릿
 | [web-quality-audit](dev/web-quality/web-quality-audit/) | dev/web-quality | 성능·접근성·SEO·모범 사례를 근거 기반으로 종합 감사 | lighthouse, audit | addyosmani/web-quality-skills |
 | [accessibility-compliance](dev/accessibility/accessibility-compliance/) | dev/accessibility | 모바일 접근성·포용적 디자인·보조기술 대응까지 포함한 WCAG 2.2 구현 | a11y, mobile | wshobson/agents |
 | [accessibility-engineering](dev/accessibility/accessibility-engineering/) | dev/accessibility | 페이지·컴포넌트의 WCAG 2.2 AA 위반을 찾아 수정 | a11y, wcag | addyosmani/agent-skills |
+| [a11y-debugging](dev/accessibility/a11y-debugging/) | dev/accessibility | Chrome DevTools로 Lighthouse 접근성 감사와 포커스·키보드·대비 점검 (MCP·CLI 필요) | a11y, devtools, lighthouse | ChromeDevTools/chrome-devtools-mcp |
 | [improve-codebase-architecture](dev/architecture/improve-codebase-architecture/) | dev/architecture | 모듈을 깊게 만들 기회를 찾아 HTML 리포트로 제시하고 하나씩 검토 | architecture | mattpocock/skills |
 | [setup-ts-deep-modules](dev/architecture/setup-ts-deep-modules/) | dev/architecture | dependency-cruiser로 TS 패키지를 deep module 구조로 강제 | typescript, dependency-cruiser | mattpocock/skills |
 | [finishing-a-development-branch](dev/git-workflow/finishing-a-development-branch/) | dev/git-workflow | 구현 완료 후 머지/PR/정리 등 통합 방식 결정 | git, merge, pr | obra/superpowers |
