@@ -42,6 +42,7 @@ dev/
 non-dev/
   visualization/  다이어그램, 차트 등 시각 산출물
   output-style/   에이전트 답변의 형식·말투
+  audio/          효과음·사운드트랙 생성과 오디오 청취·검증
 meta/       skill을 쓰거나 만들거나 관리하는 skills
 _licenses/  출처별 원본 라이선스 전문
 _templates/ 새 skill 추가용 템플릿
@@ -140,6 +141,8 @@ _templates/ 새 skill 추가용 템플릿
 | [using-git-worktrees](dev/git-workflow/using-git-worktrees/) | dev/git-workflow | 기능 작업을 격리된 git worktree에서 시작 | git, worktree | obra/superpowers |
 | [diagram-design](non-dev/visualization/diagram-design/) | non-dev/visualization | 아키텍처·시퀀스·ER부터 차트·여정 지도까지 정돈된 다이어그램을 HTML/SVG/PNG로 생성 (Mermaid·draw.io 등 가져오기) | diagram, chart, svg | cathrynlavery/diagram-design |
 | [i-have-adhd](non-dev/output-style/i-have-adhd/) | non-dev/output-style | 답변을 다음 행동 먼저·번호 단계·서두/맺음말 없음 형태로 바꾸는 출력 스타일 (직접 호출) | output-style, productivity | ayghri/i-have-adhd |
+| [earshot](non-dev/audio/earshot/) | non-dev/audio | 문장으로 효과음(UI·foley·환경음·게임음)을 생성하고, 들을 수 없는 에이전트가 오디오를 듣고 판단 (earshot CLI 필요) | audio, sfx, cli | Leonxlnx/earshot |
+| [real-sound](non-dev/audio/real-sound/) | non-dev/audio | 코드로 만든 영상에 라이선스 확인된 실제 녹음으로 사운드트랙을 소싱·믹스·QA·마스터링 | audio, video, soundtrack | Leonxlnx/earshot |
 | [diagnosing-superpowers](meta/diagnosing-superpowers/) | meta | superpowers 세션이 잘못 흘러간 원인을 사후 진단 | retrospective | obra/superpowers |
 | [using-superpowers](meta/using-superpowers/) | meta | 대화 시작 시 skill을 찾아 먼저 호출하도록 하는 사용 규칙 | skill-usage | obra/superpowers |
 | [writing-skills](meta/writing-skills/) | meta | 새 skill 작성·수정과 배포 전 동작 검증 | skill-authoring | obra/superpowers |
