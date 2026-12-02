@@ -64,16 +64,18 @@ scripts/   레포 관리 스크립트 (원본 갱신 확인 등)
 
 ## 원본 갱신 확인
 
-각 `SOURCE.md`에 적힌 원본 URL·가져온 커밋과 원본 레포의 현재 HEAD를 비교한다 (git과 Python 표준 라이브러리만 사용).
+각 `SOURCE.md`에 적힌 원본 URL·가져온 커밋과 원본 레포의 현재 HEAD를 비교하고, 원하면 갱신까지 한다 (git·tar·Python 표준 라이브러리만 사용).
 
 ```bash
-python3 scripts/check-upstream.py            # 전체 검사
+python3 scripts/check-upstream.py            # 전체 검사 (읽기 전용)
 python3 scripts/check-upstream.py --diff     # 변경된 skill의 커밋 로그·파일 목록까지
 python3 scripts/check-upstream.py --only dev/testing
+python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 갱신 (commit·push는 안 함)
 ```
 
-- `CHANGED`(skill 경로가 바뀜)·`GONE`(원본에서 삭제·이동)이 있으면 종료 코드 1.
-- 갱신을 반영할 때는 원본 HEAD로 skill 폴더를 다시 복사(`SOURCE.md`는 유지)하고 `SOURCE.md`의 커밋·날짜를 고친다. 원본 수정 없는 사본만 덮어쓴다 (`custom/` 사본은 직접 병합).
+- 결과: `SAME`(레포 그대로) / `NOCHG`(레포는 바뀌었지만 skill 경로는 그대로) / `CHANGED` / `GONE`(원본에서 삭제·이동) / `ERROR`, `--apply` 시 `UPDATED` / `SKIPPED`.
+- `--apply`는 로컬 사본이 가져온 커밋 시점 원본과 **완전히 같을 때만** 덮어쓴다. 직접 고친 사본은 `SKIPPED`로 남기고 수동 병합한다. 처음 가져올 때 제외한 파일·폴더는 계속 제외하고, `SOURCE.md`의 커밋·날짜를 갱신하며, 원본 라이선스 파일이 바뀌면 경고한다.
+- `CHANGED`·`GONE`·`ERROR`·`SKIPPED`가 있으면 종료 코드 1.
 
 ## 집중 관리 대상
 
