@@ -2,9 +2,9 @@
 
 ## 출처
 
-- 원본: <https://github.com/testdino-hq/playwright-skill/tree/178d1cb537604279d7b54500c4823a6db42b9de6>
-- 가져온 커밋: `178d1cb537604279d7b54500c4823a6db42b9de6`
-- 가져온 날짜: 2026-11-25
+- 원본: <https://github.com/testdino-hq/playwright-skill/tree/301af1e4f068147251832e9c8c85935c1a23d46a>
+- 가져온 커밋: `301af1e4f068147251832e9c8c85935c1a23d46a`
+- 가져온 날짜: 2026-12-02 (최초 가져옴 후 원본 갱신 반영)
 - 라이선스: MIT (`Copyright (c) 2026 TestDino`) — 전문: 이 폴더의 [`LICENSE`](LICENSE)
 - 원본 수정 여부: 없음 (이 `SOURCE.md`만 추가)
 

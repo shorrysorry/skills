@@ -47,6 +47,7 @@ non-dev/
 meta/       skill을 쓰거나 만들거나 관리하는 skills
 _licenses/  출처별 원본 라이선스 전문
 _templates/ 새 skill 추가용 템플릿
+scripts/   레포 관리 스크립트 (원본 갱신 확인 등)
 ```
 
 하위 카테고리는 skill이 5개쯤 쌓이면 실제 사용 패턴에 맞춰 나눈다 (최대 2단계).
@@ -60,6 +61,19 @@ _templates/ 새 skill 추가용 템플릿
 
 > 라이선스가 없는 원본은 복사하지 않고 `SOURCE.md`에 링크와 메모만 남긴다 (이 레포는 public).
 > 원본을 고쳐 쓰고 싶으면 원본 폴더는 그대로 두고, 이름을 바꾼 사본을 `custom/` 아래에 만든다. 사본의 `SOURCE.md`에는 원본 링크와 바꾼 내용을 적는다 (Apache-2.0 원본은 변경 표시가 의무).
+
+## 원본 갱신 확인
+
+각 `SOURCE.md`에 적힌 원본 URL·가져온 커밋과 원본 레포의 현재 HEAD를 비교한다 (git과 Python 표준 라이브러리만 사용).
+
+```bash
+python3 scripts/check-upstream.py            # 전체 검사
+python3 scripts/check-upstream.py --diff     # 변경된 skill의 커밋 로그·파일 목록까지
+python3 scripts/check-upstream.py --only dev/testing
+```
+
+- `CHANGED`(skill 경로가 바뀜)·`GONE`(원본에서 삭제·이동)이 있으면 종료 코드 1.
+- 갱신을 반영할 때는 원본 HEAD로 skill 폴더를 다시 복사(`SOURCE.md`는 유지)하고 `SOURCE.md`의 커밋·날짜를 고친다. 원본 수정 없는 사본만 덮어쓴다 (`custom/` 사본은 직접 병합).
 
 ## 집중 관리 대상
 
