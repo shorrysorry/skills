@@ -19,7 +19,7 @@ skill 폴더(`SKILL.md`가 있는 폴더)를 통째로 에이전트의 skills �
 cp -R dev/review/code-review ~/.claude/skills/
 ```
 
-- 같은 묶음 안에서 서로를 참조하는 skill(예: `dev/web-quality/*`)은 함께 복사한다.
+- 같은 묶음 안에서 서로를 참조하는 skill(예: `dev/web-quality/*`, `non-dev/marketing/*`)은 함께 복사한다.
 - 원본 사용 조건은 각 폴더의 `SOURCE.md`와 `_licenses/`를 따른다.
 
 ## 구조
@@ -43,6 +43,7 @@ non-dev/
   visualization/  다이어그램, 차트 등 시각 산출물
   output-style/   에이전트 답변의 형식·말투
   audio/          효과음·사운드트랙 생성과 오디오 청취·검증
+  marketing/      SEO·전환율(CRO)·카피·분석·가격·런칭 등 마케팅 (한 묶음, product-marketing 기반)
 meta/       skill을 쓰거나 만들거나 관리하는 skills
 _licenses/  출처별 원본 라이선스 전문
 _templates/ 새 skill 추가용 템플릿
@@ -143,6 +144,59 @@ _templates/ 새 skill 추가용 템플릿
 | [i-have-adhd](non-dev/output-style/i-have-adhd/) | non-dev/output-style | 답변을 다음 행동 먼저·번호 단계·서두/맺음말 없음 형태로 바꾸는 출력 스타일 (직접 호출) | output-style, productivity | ayghri/i-have-adhd |
 | [earshot](non-dev/audio/earshot/) | non-dev/audio | 문장으로 효과음(UI·foley·환경음·게임음)을 생성하고, 들을 수 없는 에이전트가 오디오를 듣고 판단 (earshot CLI 필요) | audio, sfx, cli | Leonxlnx/earshot |
 | [real-sound](non-dev/audio/real-sound/) | non-dev/audio | 코드로 만든 영상에 라이선스 확인된 실제 녹음으로 사운드트랙을 소싱·믹스·QA·마스터링 | audio, video, soundtrack | Leonxlnx/earshot |
+| [ab-testing](non-dev/marketing/ab-testing/) | non-dev/marketing | A/B 테스트 설계·실행·결과 판독 (유의성, 중단 시점, 승자 판정) | ab-test, experiment | coreyhaines31/marketingskills |
+| [ad-creative](non-dev/marketing/ad-creative/) | non-dev/marketing | 광고 헤드라인·본문·변형안 작성과 어떤 광고·후크를 돌리고 끌지 판단 | ads, creative | coreyhaines31/marketingskills |
+| [ads](non-dev/marketing/ads/) | non-dev/marketing | Google·Meta·LinkedIn 유료 광고 기획·운영·개선과 채널 선택 | ads, paid | coreyhaines31/marketingskills |
+| [ai-seo](non-dev/marketing/ai-seo/) | non-dev/marketing | ChatGPT·Perplexity·AI Overviews 답변에 인용·추천되도록 콘텐츠 최적화 | seo, aeo | coreyhaines31/marketingskills |
+| [analytics](non-dev/marketing/analytics/) | non-dev/marketing | 분석 도구 설정·감사, 지표 계산 검증, 이벤트 설계와 네이밍 | analytics, tracking | coreyhaines31/marketingskills |
+| [aso](non-dev/marketing/aso/) | non-dev/marketing | App Store·Google Play 등록정보(제목·키워드·스크린샷) 최적화 | aso, mobile | coreyhaines31/marketingskills |
+| [attribution](non-dev/marketing/attribution/) | non-dev/marketing | 어떤 마케팅이 매출을 만드는지 기여도 분석과 신뢰할 지표 판단 | attribution, analytics | coreyhaines31/marketingskills |
+| [churn-prevention](non-dev/marketing/churn-prevention/) | non-dev/marketing | 해지 플로우·이탈 설문·리텐션 오퍼로 이탈 줄이기 | churn, retention | coreyhaines31/marketingskills |
+| [co-marketing](non-dev/marketing/co-marketing/) | non-dev/marketing | 공동 마케팅 파트너 선정과 공동 캠페인 운영 | partnership | coreyhaines31/marketingskills |
+| [cold-email](non-dev/marketing/cold-email/) | non-dev/marketing | B2B 콜드 아웃바운드 메일 작성·운영과 무응답 원인 진단 | email, outbound | coreyhaines31/marketingskills |
+| [community-marketing](non-dev/marketing/community-marketing/) | non-dev/marketing | 온라인 커뮤니티 구축·성장과 운영 판단 | community | coreyhaines31/marketingskills |
+| [competitor-profiling](non-dev/marketing/competitor-profiling/) | non-dev/marketing | 경쟁사를 날짜가 찍힌 프로필로 조사 (가격·주장·동향) | competitor, research | coreyhaines31/marketingskills |
+| [competitors](non-dev/marketing/competitors/) | non-dev/marketing | "X vs Y"·"X 대안" 비교 페이지 작성·감사 | competitor, seo, page | coreyhaines31/marketingskills |
+| [content-strategy](non-dev/marketing/content-strategy/) | non-dev/marketing | 토픽 클러스터 등 콘텐츠 계획과 우선순위 결정 | content, seo | coreyhaines31/marketingskills |
+| [conversion-tracking](non-dev/marketing/conversion-tracking/) | non-dev/marketing | Google Ads·Meta·GA4·LinkedIn·TikTok 전환 추적 설정·감사·수정 (스니펫·스크립트 포함) | tracking, ga4, ads | coreyhaines31/marketingskills |
+| [copy-editing](non-dev/marketing/copy-editing/) | non-dev/marketing | 기존 카피를 다시 쓰지 않고 다듬기·교정·갱신 | copy, editing | coreyhaines31/marketingskills |
+| [copywriting](non-dev/marketing/copywriting/) | non-dev/marketing | 홈·랜딩·가격·기능 페이지 카피 작성과 헤드라인·메시지 선택 | copy, landing | coreyhaines31/marketingskills |
+| [cro](non-dev/marketing/cro/) | non-dev/marketing | 페이지·폼 전환율 개선과 무엇부터 바꿀지 판단 | cro, conversion | coreyhaines31/marketingskills |
+| [customer-research](non-dev/marketing/customer-research/) | non-dev/marketing | 고객 인터뷰·리뷰·피드백 수집·종합과 결론의 안전성 판단 | research, voc | coreyhaines31/marketingskills |
+| [directory-submissions](non-dev/marketing/directory-submissions/) | non-dev/marketing | 스타트업·SaaS·AI·MCP·리뷰 디렉토리 등록 대상 선정과 제출 | directory, launch | coreyhaines31/marketingskills |
+| [emails](non-dev/marketing/emails/) | non-dev/marketing | 웰컴·온보딩 등 자동 이메일 시퀀스 작성·개선 | email, lifecycle | coreyhaines31/marketingskills |
+| [events](non-dev/marketing/events/) | non-dev/marketing | 웨비나·컨퍼런스·부스 등 이벤트 기획·참가 판단 | events | coreyhaines31/marketingskills |
+| [free-tools](non-dev/marketing/free-tools/) | non-dev/marketing | 계산기·생성기 등 마케팅용 무료 도구 기획과 아이디어 선별 | free-tool, growth | coreyhaines31/marketingskills |
+| [image](non-dev/marketing/image/) | non-dev/marketing | 블로그·소셜·광고용 마케팅 이미지 생성·편집·최적화와 방식 선택 | image, creative | coreyhaines31/marketingskills |
+| [influencer-marketing](non-dev/marketing/influencer-marketing/) | non-dev/marketing | 크리에이터·인플루언서·앰배서더 협업 선정·보상·권리 판단 | influencer | coreyhaines31/marketingskills |
+| [launch](non-dev/marketing/launch/) | non-dev/marketing | 제품·기능 런칭 계획, 준비도 점검, Product Hunt·베타 | launch, gtm | coreyhaines31/marketingskills |
+| [lead-magnets](non-dev/marketing/lead-magnets/) | non-dev/marketing | 체크리스트·템플릿 등 리드 마그넷 기획과 게이팅·폼 필드 판단 | lead-gen | coreyhaines31/marketingskills |
+| [link-building](non-dev/marketing/link-building/) | non-dev/marketing | 랭킹·AI 인용을 올리는 백링크·멘션 확보와 전략 안전성 판단 | seo, backlinks | coreyhaines31/marketingskills |
+| [marketing-council](non-dev/marketing/marketing-council/) | non-dev/marketing | Seth Godin 등 유명 마케터 관점의 가상 자문단으로 의사결정 검토 | strategy, review | coreyhaines31/marketingskills |
+| [marketing-ideas](non-dev/marketing/marketing-ideas/) | non-dev/marketing | 적은 예산으로 시도할 소프트웨어 제품 마케팅·그로스 아이디어 | ideas, growth | coreyhaines31/marketingskills |
+| [marketing-loops](non-dev/marketing/marketing-loops/) | non-dev/marketing | 에이전트가 주기·트리거로 돌리는 반복 마케팅 점검 작업 설계 | automation, agent | coreyhaines31/marketingskills |
+| [marketing-plan](non-dev/marketing/marketing-plan/) | non-dev/marketing | 클라이언트·자사 제품의 전체 마케팅·GTM 계획과 우선순위 | plan, gtm | coreyhaines31/marketingskills |
+| [marketing-psychology](non-dev/marketing/marketing-psychology/) | non-dev/marketing | 구매 심리·행동경제학을 마케팅에 적용하고 설득 기법의 정직성 판단 | psychology | coreyhaines31/marketingskills |
+| [offers](non-dev/marketing/offers/) | non-dev/marketing | 가치 스택·보너스·보증 등 오퍼 자체 설계와 정직한 긴급성 | offer, pricing | coreyhaines31/marketingskills |
+| [onboarding](non-dev/marketing/onboarding/) | non-dev/marketing | 첫 사용 경험·활성화 개선과 첫 세션 설계 | onboarding, activation | coreyhaines31/marketingskills |
+| [paywalls](non-dev/marketing/paywalls/) | non-dev/marketing | 인앱 페이월·업그레이드 시점 설계와 무료 사용자 결제 요청 강도 | paywall, monetization | coreyhaines31/marketingskills |
+| [popups](non-dev/marketing/popups/) | non-dev/marketing | 팝업·모달·슬라이드인·배너 설계와 노출 시점 판단 | popup, modal, cro | coreyhaines31/marketingskills |
+| [pricing](non-dev/marketing/pricing/) | non-dev/marketing | 가격·패키징·티어 설계, 가격 인상과 기존 고객 이전 | pricing | coreyhaines31/marketingskills |
+| [product-marketing](non-dev/marketing/product-marketing/) | non-dev/marketing | 제품·고객·포지셔닝 컨텍스트 문서(.agents/product-marketing.md) 작성 — 다른 skill 전부가 먼저 읽는 기반 | positioning, context | coreyhaines31/marketingskills |
+| [programmatic-seo](non-dev/marketing/programmatic-seo/) | non-dev/marketing | 템플릿·데이터로 SEO 페이지 대량 생성과 thin content 위험 판단 | seo, pseo | coreyhaines31/marketingskills |
+| [prospecting](non-dev/marketing/prospecting/) | non-dev/marketing | 아웃바운드 대상 발굴·자격 판정과 구매 시그널 우선순위 | outbound, sales | coreyhaines31/marketingskills |
+| [public-relations](non-dev/marketing/public-relations/) | non-dev/marketing | 언론 피치·기자 대응·위기 대응 등 PR | pr, media | coreyhaines31/marketingskills |
+| [referrals](non-dev/marketing/referrals/) | non-dev/marketing | 추천·제휴 프로그램과 입소문 루프 설계, 보상 수준 | referral, affiliate | coreyhaines31/marketingskills |
+| [reverse-engineer-marketing](non-dev/marketing/reverse-engineer-marketing/) | non-dev/marketing | 타사가 어떻게 성장했는지 날짜별 행보로 역추적하고 따라할 것 선별 | competitor, research | coreyhaines31/marketingskills |
+| [revops](non-dev/marketing/revops/) | non-dev/marketing | 리드 라이프사이클·영업 이관 기준 등 레비뉴 오퍼레이션 설계 | revops, sales | coreyhaines31/marketingskills |
+| [sales-enablement](non-dev/marketing/sales-enablement/) | non-dev/marketing | 세일즈 덱·원페이저·반론 대응 등 영업 자료 작성 | sales, collateral | coreyhaines31/marketingskills |
+| [schema](non-dev/marketing/schema/) | non-dev/marketing | JSON-LD 구조화 데이터 추가·수정·검증과 타입 선택 | seo, schema, json-ld | coreyhaines31/marketingskills |
+| [seo-audit](non-dev/marketing/seo-audit/) | non-dev/marketing | SEO 진단·감사 (트래픽 하락, 랭킹 실패, canonical·hreflang·리다이렉트) | seo, audit | coreyhaines31/marketingskills |
+| [signup](non-dev/marketing/signup/) | non-dev/marketing | 가입·회원등록·체험 시작 플로우의 필드·단계 축소와 카드 요구 판단 | signup, cro | coreyhaines31/marketingskills |
+| [site-architecture](non-dev/marketing/site-architecture/) | non-dev/marketing | 웹사이트 페이지 구조·내비게이션·URL 구조 설계와 재구성 | ia, seo, site | coreyhaines31/marketingskills |
+| [sms](non-dev/marketing/sms/) | non-dev/marketing | SMS·MMS·WhatsApp 마케팅 메시지 작성과 허용 여부 판단 | sms, messaging | coreyhaines31/marketingskills |
+| [social](non-dev/marketing/social/) | non-dev/marketing | LinkedIn·X·Instagram·TikTok 오가닉 소셜 콘텐츠 기획·작성 | social, content | coreyhaines31/marketingskills |
+| [video](non-dev/marketing/video/) | non-dev/marketing | AI 도구·코드로 마케팅 영상 제작과 방식(화면녹화·아바타·생성·템플릿) 선택 | video, creative | coreyhaines31/marketingskills |
 | [diagnosing-superpowers](meta/diagnosing-superpowers/) | meta | superpowers 세션이 잘못 흘러간 원인을 사후 진단 | retrospective | obra/superpowers |
 | [using-superpowers](meta/using-superpowers/) | meta | 대화 시작 시 skill을 찾아 먼저 호출하도록 하는 사용 규칙 | skill-usage | obra/superpowers |
 | [writing-skills](meta/writing-skills/) | meta | 새 skill 작성·수정과 배포 전 동작 검증 | skill-authoring | obra/superpowers |
