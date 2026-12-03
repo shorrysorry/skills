@@ -85,6 +85,8 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 |---|---|---|---|
 | [code-review](dev/review/code-review/) | 매 작업마다 반복되는 변경 리뷰. 첫 비교 실험(skill 유무에 따른 리뷰 품질) 대상 | Lv.1 | 실제 리뷰에 사용 → 비교 실험으로 Lv.4 |
 | [verification-before-completion](dev/testing/verification-before-completion/) | "증거 없는 완료 금지" 원칙을 에이전트에게 강제 | Lv.1 | 실제 작업에 사용 후 기록 |
+| [grill-me](dev/planning/grill-me/) | dev/planning | 막연한 아이디어를 질문 인터뷰로 결정 사항까지 다듬음 (`/grill-me` 직접 호출, grilling과 함께 설치) | planning, interview | mattpocock/skills |
+| [grilling](dev/planning/grilling/) | dev/planning | 계획·결정을 라운드별 질문(추천 답 포함)으로 검증해 합의에 도달 | planning, interview | mattpocock/skills |
 | [spec-driven-development](dev/planning/spec-driven-development/) | 구현 전 스펙·결정 사항 정리 (평소 일하는 방식과 같은 방향) | Lv.1 | 개인 프로젝트 스펙 작성에 사용 후 기록 |
 
 <sub>성숙도: Lv.1 수집 → Lv.2 커스터마이징 → Lv.3 리소스 결합 → Lv.4 검증 → Lv.5 자동화 → Lv.6 배포</sub>
