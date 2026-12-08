@@ -47,8 +47,10 @@ non-dev/
   documents/      Word·PDF·Excel·PowerPoint 문서 작업과 테마
   productivity/   일정 준비·할 일·학습·사내 커뮤니케이션 등 개인 업무 루틴
   korean/         한국어 맞춤법·문체와 국내 생활 정보 (nomadamas/k-skill)
+  notes/          Obsidian 노트·Bases·Canvas·웹 클리핑 (obsidianmd 공식)
   marketing/      SEO·전환율(CRO)·카피·분석·가격·런칭 등 마케팅 (한 묶음, product-marketing 기반)
 meta/       skill을 쓰거나 만들거나 관리하는 skills
+watch/      추적 전용 — 사본 없이 SOURCE.md만 두고 원본 갱신만 추적하는 오픈소스
 _licenses/  출처별 원본 라이선스 전문
 _templates/ 새 skill 추가용 템플릿
 scripts/   레포 관리 스크립트 (원본 갱신 확인 등)
@@ -65,6 +67,20 @@ scripts/   레포 관리 스크립트 (원본 갱신 확인 등)
 
 > 라이선스가 없는 원본은 복사하지 않고 `SOURCE.md`에 링크와 메모만 남긴다 (이 레포는 public).
 > 원본을 고쳐 쓰고 싶으면 원본 폴더는 그대로 두고, 이름을 바꾼 사본을 `custom/` 아래에 만든다. 사본의 `SOURCE.md`에는 원본 링크와 바꾼 내용을 적는다 (Apache-2.0 원본은 변경 표시가 의무).
+
+## 추적 전용 (watch)
+
+사본을 두기엔 크거나(실행 환경·API 키 필요) skill이 아닌 자료는 `watch/<name>/SOURCE.md`만 둔다. 원본 위치, 마지막 확인 커밋, 설치 방법이 들어 있다.
+
+- **추적**: `check-upstream.py`가 일반 skill과 똑같이 검사한다. 원본이 바뀌면 `CHANGED`로 표시되고, `--diff`를 붙이면 무엇이 바뀌었는지 볼 수 있다.
+- **확인 표시**: `--apply`를 실행하면 watch 항목은 파일을 복사하지 않고 SOURCE.md의 커밋·확인 날짜만 최신으로 바꾼다. 다음 검사부터는 그 이후 변경만 보인다.
+- **꺼내 쓰기**: 각 SOURCE.md의 "쓸 때" 명령으로 원본에서 설치하거나 내려받는다.
+
+| 항목 | 무엇인가 | 원본 |
+|---|---|---|
+| [archify](watch/archify/) | 레포·계획·PR을 인터랙티브 다이어그램 HTML로 변환 (약 26MB) | tt-a1i/archify |
+| [last30days-skill](watch/last30days-skill/) | Reddit·HN·GitHub·X 등 최근 30일 반응 기반 주제 조사 (Python 실행 환경 필요) | mvanhorn/last30days-skill |
+| [awesome-design-md](watch/awesome-design-md/) | 브랜드별 `DESIGN.md` 134종 모음 (skill 아님, 필요한 것만 내려받기) | VoltAgent/awesome-design-md |
 
 ## 원본 갱신 확인
 
@@ -187,10 +203,18 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 | [time-energy-management](non-dev/productivity/time-energy-management/) | non-dev/productivity | 에너지·집중·경계 설정 중심의 개인 생산성 관리 | productivity, focus | refoundai/lenny-skills |
 | [internal-comms](non-dev/productivity/internal-comms/) | non-dev/productivity | 주간 업데이트(3P)·사내 뉴스레터·FAQ 등 사내 커뮤니케이션 작성 | writing, report | anthropics/skills ⓐ |
 | [teach](non-dev/productivity/teach/) | non-dev/productivity | 학습 상태를 파일로 남겨 여러 세션에 걸쳐 한 주제를 배움 | learning | mattpocock/skills |
+| [icm-architect](non-dev/productivity/icm-architect/) | non-dev/productivity | 업무 프로세스를 번호 폴더 + 마크다운 상태 파일(ICM 워크스페이스)로 설계·재정리 | agent-architecture, workspace | RinDig/icm-architect |
 | [korean-spell-check](non-dev/korean/korean-spell-check/) | non-dev/korean | 한국어 맞춤법 검사 (변경점 위주 제안) | korean, writing | nomadamas/k-skill |
 | [korean-humanizer](non-dev/korean/korean-humanizer/) | non-dev/korean | 한국어 글에서 AI 티를 줄여 자연스럽게 다듬음 | korean, writing | nomadamas/k-skill |
 | [korean-transit-route](non-dev/korean/korean-transit-route/) | non-dev/korean | 국내 대중교통 경로 조회 | korean, daily | nomadamas/k-skill |
 | [korean-holiday-calendar](non-dev/korean/korean-holiday-calendar/) | non-dev/korean | 한국 공휴일 조회 | korean, calendar | nomadamas/k-skill |
+| [obsidian-markdown](non-dev/notes/obsidian-markdown/) | non-dev/notes | Obsidian 문법(위키링크·임베드·콜아웃·속성)으로 노트 작성·편집 | obsidian, notes | obsidianmd/obsidian-skills |
+| [obsidian-bases](non-dev/notes/obsidian-bases/) | non-dev/notes | Obsidian Bases(.base) 뷰·필터·수식으로 노트를 DB처럼 정리 | obsidian, notes | obsidianmd/obsidian-skills |
+| [obsidian-cli](non-dev/notes/obsidian-cli/) | non-dev/notes | Obsidian CLI로 vault의 노트·태스크·속성 읽기·생성·검색 | obsidian, notes | obsidianmd/obsidian-skills |
+| [json-canvas](non-dev/notes/json-canvas/) | non-dev/notes | JSON Canvas(.canvas) 노드·엣지·그룹 편집 (마인드맵·플로우) | obsidian, notes | obsidianmd/obsidian-skills |
+| [defuddle](non-dev/notes/defuddle/) | non-dev/notes | 웹페이지 HTML을 깨끗한 Markdown으로 추출 (웹 클리핑) | obsidian, notes | obsidianmd/obsidian-skills |
+| [knap](non-dev/notes/knap/) | non-dev/notes | 템플릿과 JSON·CSV 데이터로 Markdown 노트 렌더링 (Knap CLI) | obsidian, notes | obsidianmd/obsidian-skills |
+| [obsidian-headless](non-dev/notes/obsidian-headless/) | non-dev/notes | 데스크톱 앱 없이 CLI(`ob`)로 vault 동기화·발행 | obsidian, notes | obsidianmd/obsidian-skills |
 | [ab-testing](non-dev/marketing/ab-testing/) | non-dev/marketing | A/B 테스트 설계·실행·결과 판독 (유의성, 중단 시점, 승자 판정) | ab-test, experiment | coreyhaines31/marketingskills |
 | [ad-creative](non-dev/marketing/ad-creative/) | non-dev/marketing | 광고 헤드라인·본문·변형안 작성과 어떤 광고·후크를 돌리고 끌지 판단 | ads, creative | coreyhaines31/marketingskills |
 | [ads](non-dev/marketing/ads/) | non-dev/marketing | Google·Meta·LinkedIn 유료 광고 기획·운영·개선과 채널 선택 | ads, paid | coreyhaines31/marketingskills |

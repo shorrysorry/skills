@@ -14,6 +14,8 @@
     - 처음 가져올 때 제외했던 항목(가져온 커밋엔 있었지만 로컬엔 없는 파일·폴더)은 계속 제외한다.
     - 원본 레포의 라이선스 파일이 바뀌었으면 경고한다 (_licenses/ 갱신은 사람이 판단).
     - GONE은 자동 처리하지 않는다. git commit·push도 하지 않는다.
+- watch/ 아래 항목은 사본 없이 SOURCE.md만 두는 추적 전용이다. --apply 시 파일을 복사하지 않고
+  SOURCE.md의 커밋·"마지막 확인 날짜"만 원본 HEAD로 갱신한다 (= 변경 내용을 확인했음으로 표시).
 표준 라이브러리와 git, tar만 사용한다.
 """
 import argparse
@@ -114,6 +116,15 @@ def apply_update(skill_dir, repo_dir, owner, repo, old, new, path):
     return "UPDATED", note
 
 
+def ack_watch(src_md, old, new):
+    """추적 전용(watch/) 항목: 파일은 건드리지 않고 SOURCE.md의 커밋·확인 날짜만 갱신한다."""
+    text = open(src_md, encoding="utf-8").read().replace(old, new)
+    today = datetime.date.today().isoformat()
+    text = re.sub(r"^- 마지막 확인 날짜: .*$", f"- 마지막 확인 날짜: {today}", text, count=1, flags=re.M)
+    open(src_md, "w", encoding="utf-8").write(text)
+    return "UPDATED", f"{old[:7]} -> {new[:7]} 확인 표시 (watch: 사본 없음)"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default=os.path.expanduser("~/.cache/skills-upstream"))
@@ -127,6 +138,16 @@ def main():
         skill_dir = os.path.dirname(f)
         rel = os.path.relpath(skill_dir, ROOT)
         if rel.startswith("_templates") or not rel.startswith(a.only):
+            continue
+        # 가져온 skill 안에 원본 파일로 들어 있는 SOURCE.md(예: 템플릿)는 추적 대상이 아니다
+        parent = os.path.dirname(skill_dir)
+        nested = False
+        while parent != ROOT and parent.startswith(ROOT + os.sep):
+            if os.path.isfile(os.path.join(parent, "SOURCE.md")):
+                nested = True
+                break
+            parent = os.path.dirname(parent)
+        if nested:
             continue
         m = URL_RE.search(open(f, encoding="utf-8").read())
         if not m:
@@ -155,7 +176,9 @@ def main():
                         _, log = git(d, "log", "--format=        %h %cs %s", f"{commit}..{head}", "--", path or ".")
                         _, names = git(d, "diff", "--name-status", commit, head, "--", path or ".")
                         extra = "\n" + log + "\n" + "\n".join("          " + x for x in names.splitlines())
-                    if a.apply:
+                    if a.apply and rel.split(os.sep)[0] == "watch":
+                        status, msg = ack_watch(f, commit, head)
+                    elif a.apply:
                         status, msg = apply_update(skill_dir, d, owner, repo, commit, head, path)
         counts[status] = counts.get(status, 0) + 1
         print(f"{status:<8}{rel}" + (f"  ({msg})" if msg else "") + extra)
