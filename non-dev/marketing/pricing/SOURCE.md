@@ -2,9 +2,9 @@
 
 ## 출처
 
-- 원본: <https://github.com/coreyhaines31/marketingskills/tree/68882ca594fc09dccb6385118df4b06ded66a26e/skills/pricing>
-- 가져온 커밋: `68882ca594fc09dccb6385118df4b06ded66a26e`
-- 가져온 날짜: 2026-12-02
+- 원본: <https://github.com/coreyhaines31/marketingskills/tree/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/pricing>
+- 가져온 커밋: `b985a4d730746020a35e0cc5b40b41ce09b296d4`
+- 가져온 날짜: 2026-12-08 (최초 가져옴 후 원본 갱신 반영)
 - 라이선스: MIT (`Copyright (c) 2025 Corey Haines`) — 전문: [`_licenses/coreyhaines31-marketingskills.LICENSE`](../../../_licenses/coreyhaines31-marketingskills.LICENSE)
 - 원본 수정 여부: 없음 (이 `SOURCE.md`만 추가)
 

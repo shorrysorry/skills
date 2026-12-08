@@ -2,9 +2,9 @@
 
 ## 출처
 
-- 원본: <https://github.com/GoogleChrome/modern-web-guidance/tree/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance> (배포 레포. 소스 레포는 GoogleChrome/modern-web-guidance-src)
-- 가져온 커밋: `9eb7c2884b645e85d6da1731fcaa96f5146f01a6`
-- 가져온 날짜: 2026-12-01
+- 원본: <https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance> (배포 레포. 소스 레포는 GoogleChrome/modern-web-guidance-src)
+- 가져온 커밋: `583b65a74d801452949eee62242c1e432b804b1e`
+- 가져온 날짜: 2026-12-08 (최초 가져옴 후 원본 갱신 반영)
 - 라이선스: Apache-2.0 (Google, Chrome·Edge·Firefox·MDN 팀 공동 관리) — 전문: [`_licenses/GoogleChrome-modern-web-guidance.LICENSE`](../../../_licenses/GoogleChrome-modern-web-guidance.LICENSE). 원본에 NOTICE 파일 없음
 - 원본 수정 여부: 없음 (이 `SOURCE.md`만 추가). `guides/` 가이드 원문 214개도 원본 그대로 포함
 

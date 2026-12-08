@@ -2,9 +2,9 @@
 
 ## 출처
 
-- 원본: <https://github.com/shadcn-ui/ui/tree/055aa6b7837b1808456a24beb4c97a677864aa82/skills/shadcn>
-- 가져온 커밋: `055aa6b7837b1808456a24beb4c97a677864aa82`
-- 가져온 날짜: 2026-11-25
+- 원본: <https://github.com/shadcn-ui/ui/tree/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/skills/shadcn>
+- 가져온 커밋: `c666d3cf934de461faf5ebfb24717cf06ab3bbd5`
+- 가져온 날짜: 2026-12-08 (최초 가져옴 후 원본 갱신 반영)
 - 라이선스: MIT (`Copyright (c) 2023 shadcn`) — 전문: [`_licenses/shadcn-ui-ui.LICENSE`](../../../_licenses/shadcn-ui-ui.LICENSE)
 - 원본 수정 여부: 없음 (이 `SOURCE.md`만 추가)
 

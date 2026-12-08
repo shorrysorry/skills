@@ -2,9 +2,9 @@
 
 ## 출처
 
-- 원본: <https://github.com/ayghri/i-have-adhd/tree/e2b7b78789e132c286d11f104dcb2bb7038bd403/skills/i-have-adhd>
-- 가져온 커밋: `e2b7b78789e132c286d11f104dcb2bb7038bd403`
-- 가져온 날짜: 2026-12-01
+- 원본: <https://github.com/ayghri/i-have-adhd/tree/cac5dd3efd9edbc241056c5059e0d7cf6da89311/skills/i-have-adhd>
+- 가져온 커밋: `cac5dd3efd9edbc241056c5059e0d7cf6da89311`
+- 가져온 날짜: 2026-12-08 (최초 가져옴 후 원본 갱신 반영)
 - 라이선스: MIT (`Copyright (c) 2026 Ayoub Ghriss`) — 전문: [`_licenses/ayghri-i-have-adhd.LICENSE`](../../../_licenses/ayghri-i-have-adhd.LICENSE)
 - 원본 수정 여부: 없음 (이 `SOURCE.md`만 추가). `agents/`의 Codex(`openai.yaml`)·Gemini(`gemini.toml`) 설정도 원본 그대로 포함
 
