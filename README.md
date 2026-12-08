@@ -39,10 +39,14 @@ dev/
   accessibility/  WCAG 접근성 구현·수정
   architecture/   모듈 구조·코드베이스 아키텍처
   git-workflow/   worktree, 브랜치 마무리
+  security/       보안 우선 구현 원칙
 non-dev/
   visualization/  다이어그램, 차트 등 시각 산출물
   output-style/   에이전트 답변의 형식·말투
   audio/          효과음·사운드트랙 생성과 오디오 청취·검증
+  documents/      Word·PDF·Excel·PowerPoint 문서 작업과 테마
+  productivity/   일정 준비·할 일·학습·사내 커뮤니케이션 등 개인 업무 루틴
+  korean/         한국어 맞춤법·문체와 국내 생활 정보 (nomadamas/k-skill)
   marketing/      SEO·전환율(CRO)·카피·분석·가격·런칭 등 마케팅 (한 묶음, product-marketing 기반)
 meta/       skill을 쓰거나 만들거나 관리하는 skills
 _licenses/  출처별 원본 라이선스 전문
@@ -93,6 +97,8 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 
 ## 목록
 
+> **ⓐ 표시** — 출처 칸에 `ⓐ`가 붙은 skill은 Claude(Anthropic 제품)에 이미 내장된 skill의 공개 원본 사본이다. Claude를 쓰는 동안에는 내장 버전을 쓰면 되고, 이 사본은 Anthropic LLM을 쓰지 않게 될 때(Codex·Gemini 등 다른 에이전트)를 대비해 마련해 둔 것이다. 각 skill의 `SOURCE.md` 메모에도 같은 내용을 적었다.
+
 | Skill | 카테고리 | 용도 (한 줄) | 태그 | 출처 |
 |---|---|---|---|---|
 | [brainstorming](dev/planning/brainstorming/) | dev/planning | 기능·컴포넌트 등 창작 작업 전에 질문으로 요구사항과 설계를 먼저 다듬음 | planning | obra/superpowers |
@@ -100,6 +106,7 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 | [to-spec](dev/planning/to-spec/) | dev/planning | 지금까지의 대화를 스펙으로 정리해 이슈 트래커에 등록 | spec | mattpocock/skills |
 | [to-tickets](dev/planning/to-tickets/) | dev/planning | 계획·스펙을 선후관계가 명시된 tracer-bullet 티켓으로 분해 | tickets | mattpocock/skills |
 | [writing-plans](dev/planning/writing-plans/) | dev/planning | 스펙을 코드 건드리기 전 단계별 구현 계획으로 분해 | planning | obra/superpowers |
+| [research](dev/planning/research/) | dev/planning | 백그라운드 에이전트가 1차 출처(공식 docs·소스·스펙)로 조사해 근거 달린 md로 남김 | research | mattpocock/skills |
 | [clean-code-ts-react](dev/frontend/clean-code-ts-react/) | dev/frontend | TS·React 코드의 네이밍·컴포넌트 형태·에러 처리 등 코드 품질 기준 | typescript, react, clean-code | pproenca/dot-skills |
 | [composition-patterns](dev/frontend/composition-patterns/) | dev/frontend | boolean prop 남발을 줄이는 확장 가능한 React 컴포넌트 합성 패턴 | react, components | vercel-labs/agent-skills |
 | [frontend-ui-engineering](dev/frontend/frontend-ui-engineering/) | dev/frontend | 접근성·반응형을 갖춘 프로덕션 수준 UI·컴포넌트 구현 | ui, components | addyosmani/agent-skills |
@@ -118,6 +125,7 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 | [tanstack-router](dev/libraries/tanstack-router/) | dev/libraries | TanStack Router 타입 안전 라우팅·데이터 로딩·search params | tanstack, routing | DeckardGer/tanstack-agent-skills |
 | [tanstack-start](dev/libraries/tanstack-start/) | dev/libraries | TanStack Start 서버 함수·미들웨어·SSR·인증 패턴 | tanstack, fullstack | DeckardGer/tanstack-agent-skills |
 | [zustand](dev/libraries/zustand/) | dev/libraries | Zustand 스토어 작성·리뷰 시 성능과 구조 모범 사례 | zustand, state | pproenca/dot-skills |
+| [turborepo](dev/libraries/turborepo/) | dev/libraries | turbo.json·파이프라인·캐시·필터 설정과 문제 해결 (설치된 turbo 동봉 docs 기준) | turborepo, monorepo | vercel/turborepo |
 | [design-system-patterns](dev/ui-design/design-system-patterns/) | dev/ui-design | 디자인 토큰·테마·컴포넌트 아키텍처로 디자인 시스템 구축 | design-system, tokens | wshobson/agents |
 | [frontend-design](dev/ui-design/frontend-design/) | dev/ui-design | 새 UI를 만들 때 뻔하지 않은 미적 방향·타이포그래피·레이아웃 결정 | design | anthropics/skills |
 | [web-artifacts-builder](dev/ui-design/web-artifacts-builder/) | dev/ui-design | React·Tailwind·shadcn으로 다중 컴포넌트 HTML artifact 제작 | react, tailwind, artifact | anthropics/skills |
@@ -126,6 +134,7 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 | [executing-plans](dev/implementing/executing-plans/) | dev/implementing | 작성된 계획을 현재 세션에서 직접 체크포인트 단위로 실행 | execution | obra/superpowers |
 | [requesting-code-review](dev/implementing/requesting-code-review/) | dev/implementing | 작업 완료·머지 전에 요구사항 충족 여부 리뷰 요청 | review | obra/superpowers |
 | [subagent-driven-development](dev/implementing/subagent-driven-development/) | dev/implementing | 계획의 독립 태스크를 서브에이전트에 맡기고 태스크마다 리뷰 | execution, subagent | obra/superpowers |
+| [handoff](dev/implementing/handoff/) | dev/implementing | 대화를 인수인계 문서로 압축해 새 세션·다른 에이전트가 이어받게 함 | handoff, context | mattpocock/skills |
 | [browser-testing-with-devtools](dev/testing/browser-testing-with-devtools/) | dev/testing | Chrome DevTools MCP로 실제 브라우저에서 DOM·콘솔·네트워크 확인 | devtools, browser | addyosmani/agent-skills |
 | [e2e-testing-patterns](dev/testing/e2e-testing-patterns/) | dev/testing | Playwright·Cypress로 안정적인 E2E 테스트 스위트 구축 | playwright, cypress | wshobson/agents |
 | [javascript-testing-patterns](dev/testing/javascript-testing-patterns/) | dev/testing | Jest·Vitest·Testing Library로 단위·통합·E2E 테스트 전략과 mock | jest, vitest, rtl | wshobson/agents |
@@ -141,6 +150,8 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 | [code-review](dev/review/code-review/) | dev/review | 기준 커밋 이후 변경을 레포 컨벤션 준수·정확성 두 축으로 리뷰 | review | mattpocock/skills |
 | [code-simplification](dev/review/code-simplification/) | dev/review | 동작은 유지한 채 읽기 어려운 코드를 단순화 | refactor | addyosmani/agent-skills |
 | [receiving-code-review](dev/review/receiving-code-review/) | dev/review | 리뷰 피드백을 맹목 수용하지 않고 기술적으로 검증한 뒤 반영 | review | obra/superpowers |
+| [doubt-driven-development](dev/review/doubt-driven-development/) | dev/review | 중요한 결론 전에 반박 편향의 새 컨텍스트 리뷰어로 가정을 검증 | review, verification | addyosmani/agent-skills |
+| [find-bugs](dev/review/find-bugs/) | dev/review | 브랜치 diff 전체의 공격 표면을 짚고 버그·보안 취약점을 찾음 | review, security | getsentry/skills |
 | [nextjs-bundle-optimizer](dev/performance/nextjs-bundle-optimizer/) | dev/performance | 측정→원인 분석→레시피 1개 적용 반복으로 Next.js 번들·빌드 시간 축소 | nextjs, bundle | pproenca/dot-skills |
 | [performance-optimization](dev/performance/performance-optimization/) | dev/performance | 프론트·백엔드·쿼리 전반의 성능 문제를 측정 기반으로 최적화 | performance | addyosmani/agent-skills |
 | [react-optimise](dev/performance/react-optimise/) | dev/performance | React Compiler·렌더링·번들·데이터 페칭 등 앱 단위 React 성능 최적화 | react, performance | pproenca/dot-skills |
@@ -156,12 +167,30 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 | [a11y-debugging](dev/accessibility/a11y-debugging/) | dev/accessibility | Chrome DevTools로 Lighthouse 접근성 감사와 포커스·키보드·대비 점검 (MCP·CLI 필요) | a11y, devtools, lighthouse | ChromeDevTools/chrome-devtools-mcp |
 | [improve-codebase-architecture](dev/architecture/improve-codebase-architecture/) | dev/architecture | 모듈을 깊게 만들 기회를 찾아 HTML 리포트로 제시하고 하나씩 검토 | architecture | mattpocock/skills |
 | [setup-ts-deep-modules](dev/architecture/setup-ts-deep-modules/) | dev/architecture | dependency-cruiser로 TS 패키지를 deep module 구조로 강제 | typescript, dependency-cruiser | mattpocock/skills |
+| [domain-modeling](dev/architecture/domain-modeling/) | dev/architecture | 설계 중 용어를 따져 묻고 엣지 케이스를 만들어 GLOSSARY·결정 사항을 기록 | ddd, glossary | mattpocock/skills |
+| [mcp-builder](dev/architecture/mcp-builder/) | dev/architecture | LLM이 외부 서비스를 쓰게 하는 MCP 서버 설계·구현 가이드 | mcp | anthropics/skills ⓐ |
 | [finishing-a-development-branch](dev/git-workflow/finishing-a-development-branch/) | dev/git-workflow | 구현 완료 후 머지/PR/정리 등 통합 방식 결정 | git, merge, pr | obra/superpowers |
 | [using-git-worktrees](dev/git-workflow/using-git-worktrees/) | dev/git-workflow | 기능 작업을 격리된 git worktree에서 시작 | git, worktree | obra/superpowers |
+| [security-and-hardening](dev/security/security-and-hardening/) | dev/security | 입력 검증·인증·비밀값 처리 등 보안 우선 구현 원칙 | security | addyosmani/agent-skills |
 | [diagram-design](non-dev/visualization/diagram-design/) | non-dev/visualization | 아키텍처·시퀀스·ER부터 차트·여정 지도까지 정돈된 다이어그램을 HTML/SVG/PNG로 생성 (Mermaid·draw.io 등 가져오기) | diagram, chart, svg | cathrynlavery/diagram-design |
+| [canvas-design](non-dev/visualization/canvas-design/) | non-dev/visualization | 포스터·표지 등 정적인 시각물(.png/.pdf) 디자인 | design, poster | anthropics/skills ⓐ |
 | [i-have-adhd](non-dev/output-style/i-have-adhd/) | non-dev/output-style | 답변을 다음 행동 먼저·번호 단계·서두/맺음말 없음 형태로 바꾸는 출력 스타일 (직접 호출) | output-style, productivity | ayghri/i-have-adhd |
 | [earshot](non-dev/audio/earshot/) | non-dev/audio | 문장으로 효과음(UI·foley·환경음·게임음)을 생성하고, 들을 수 없는 에이전트가 오디오를 듣고 판단 (earshot CLI 필요) | audio, sfx, cli | Leonxlnx/earshot |
 | [real-sound](non-dev/audio/real-sound/) | non-dev/audio | 코드로 만든 영상에 라이선스 확인된 실제 녹음으로 사운드트랙을 소싱·믹스·QA·마스터링 | audio, video, soundtrack | Leonxlnx/earshot |
+| [docx](non-dev/documents/docx/) | non-dev/documents | Word(.docx) 문서 생성·편집·변경 추적·주석 | docx, office | anthropics/skills ⓐ |
+| [pdf](non-dev/documents/pdf/) | non-dev/documents | PDF 텍스트·표 추출, 병합·분할, 양식 채우기 | pdf | anthropics/skills ⓐ |
+| [xlsx](non-dev/documents/xlsx/) | non-dev/documents | 엑셀 수식·서식·재계산 검증을 포함한 스프레드시트 작업 | xlsx, office | anthropics/skills ⓐ |
+| [pptx](non-dev/documents/pptx/) | non-dev/documents | PowerPoint 슬라이드 생성·편집 | pptx, slides | anthropics/skills ⓐ |
+| [theme-factory](non-dev/documents/theme-factory/) | non-dev/documents | 슬라이드·문서·HTML에 적용할 프리셋 테마 10종 | theme, slides | anthropics/skills ⓐ |
+| [daily-prep](non-dev/productivity/daily-prep/) | non-dev/productivity | 다음 근무일의 회의·준비 항목·태스크를 준비 파일 하나로 정리 (Outlook/WorkIQ 기준) | routine, calendar | github/awesome-copilot |
+| [knowledge-work-productivity](non-dev/productivity/knowledge-work-productivity/) | non-dev/productivity | `TASKS.md`·메모리·대시보드로 개인 업무 관리 (start/update 등 4개 묶음) | tasks, memory | anthropics/knowledge-work-plugins |
+| [time-energy-management](non-dev/productivity/time-energy-management/) | non-dev/productivity | 에너지·집중·경계 설정 중심의 개인 생산성 관리 | productivity, focus | refoundai/lenny-skills |
+| [internal-comms](non-dev/productivity/internal-comms/) | non-dev/productivity | 주간 업데이트(3P)·사내 뉴스레터·FAQ 등 사내 커뮤니케이션 작성 | writing, report | anthropics/skills ⓐ |
+| [teach](non-dev/productivity/teach/) | non-dev/productivity | 학습 상태를 파일로 남겨 여러 세션에 걸쳐 한 주제를 배움 | learning | mattpocock/skills |
+| [korean-spell-check](non-dev/korean/korean-spell-check/) | non-dev/korean | 한국어 맞춤법 검사 (변경점 위주 제안) | korean, writing | nomadamas/k-skill |
+| [korean-humanizer](non-dev/korean/korean-humanizer/) | non-dev/korean | 한국어 글에서 AI 티를 줄여 자연스럽게 다듬음 | korean, writing | nomadamas/k-skill |
+| [korean-transit-route](non-dev/korean/korean-transit-route/) | non-dev/korean | 국내 대중교통 경로 조회 | korean, daily | nomadamas/k-skill |
+| [korean-holiday-calendar](non-dev/korean/korean-holiday-calendar/) | non-dev/korean | 한국 공휴일 조회 | korean, calendar | nomadamas/k-skill |
 | [ab-testing](non-dev/marketing/ab-testing/) | non-dev/marketing | A/B 테스트 설계·실행·결과 판독 (유의성, 중단 시점, 승자 판정) | ab-test, experiment | coreyhaines31/marketingskills |
 | [ad-creative](non-dev/marketing/ad-creative/) | non-dev/marketing | 광고 헤드라인·본문·변형안 작성과 어떤 광고·후크를 돌리고 끌지 판단 | ads, creative | coreyhaines31/marketingskills |
 | [ads](non-dev/marketing/ads/) | non-dev/marketing | Google·Meta·LinkedIn 유료 광고 기획·운영·개선과 채널 선택 | ads, paid | coreyhaines31/marketingskills |

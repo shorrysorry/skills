@@ -1,0 +1,16 @@
+# domain-modeling
+
+## 출처
+
+- 원본: <https://github.com/mattpocock/skills/tree/b2fb44151ea2afdfc7a15b5928eff495285e2dc4/skills/engineering/domain-modeling>
+- 가져온 커밋: `b2fb44151ea2afdfc7a15b5928eff495285e2dc4`
+- 가져온 날짜: 2026-12-08
+- 라이선스: MIT (`Copyright (c) 2026 Matt Pocock`) — 전문: [`_licenses/mattpocock-skills.LICENSE`](../../../_licenses/mattpocock-skills.LICENSE)
+- 원본 수정 여부: 없음 (이 `SOURCE.md`만 추가)
+
+## 용도
+
+- 언제 쓰는가: 설계 중 용어를 따져 묻고 엣지 케이스를 만들어 GLOSSARY·결정 사항을 바로 기록
+- 어떤 부분에 도움이 되는가:
+
+## 메모
