@@ -108,4 +108,4 @@ python3 scripts/check-upstream.py --apply    # CHANGED skill을 원본 HEAD로 �
 | [dev/](dev/README.md) | 개발 작업 | 73 |
 | [non-dev/](non-dev/README.md) | 문서·노트·생산성·한국어·마케팅 등 개발 외 업무와 일상 | 80 |
 | [meta/](meta/README.md) | skill을 쓰거나 만들거나 관리 | 3 |
-| [watch/](watch/README.md) | 사본 없이 추적만 하는 오픈소스 | 3 |
+| [watch/](watch/README.md) | 사본 없이 추적만 하는 오픈소스 | 4 |
